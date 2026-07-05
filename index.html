@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Médica Rosmaninho — Guimarães</title>
+<meta name="description" content="Clínica Médica Rosmaninho, Guimarães. Ginecologia, Obstetrícia, Medicina Materno-Fetal e Clínica Geral com a Dra. Adosinda Rosmaninho.">
+
+<style>
+  /* ===================== TOKENS ===================== */
+  :root{
+    --white:        #FFFFFF;
+    --blush:        #F7E9EA;   /* rosa claro - blocos de fundo */
+    --dusty-rose:   #C99AA0;   /* rosa seco - acentos, linhas */
+    --dusty-rose-d: #A9757C;   /* rosa seco mais escuro - hover/texto sobre claro */
+    --stone:        #F3F1EE;   /* cinzento claro quente */
+    --ink:          #362B2C;   /* quase-preto quente, para texto */
+    --ink-soft:     #6E5F60;   /* texto secundário */
+    --gold:         #B08D57;   /* dourado discreto */
+    --gold-soft:    #D9C6A3;
+
+    --font-display: Optima, Candara, "Century Gothic", "Trebuchet MS", serif;
+    --font-serif:   Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    --font-body:    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    --radius-lg: 28px;
+    --radius-md: 18px;
+    --radius-sm: 10px;
+
+    --shadow-soft: 0 10px 40px rgba(169,117,124,0.14);
+    --shadow-lift: 0 18px 60px rgba(169,117,124,0.22);
+
+    --container: 1160px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color: inherit; text-decoration: none; }
+  h1,h2,h3{ font-family: var(--font-display); font-weight: 500; margin:0; letter-spacing: 0.01em; }
+  p{ margin:0; }
+  .container{ max-width: var(--container); margin: 0 auto; padding: 0 28px; }
+  .eyebrow{
+    display:inline-block; font-family: var(--font-serif); font-style: italic;
+    font-size: 0.95rem; color: var(--gold); letter-spacing: 0.04em; margin-bottom: 14px;
+  }
+  section{ padding: 96px 0; }
+  @media (max-width: 720px){ section{ padding: 64px 0; } }
+
+  /* respeita utilizadores que preferem menos movimento */
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+
+  /* ===================== NAVBAR ===================== */
+  .navbar{
+    position: fixed; top:0; left:0; right:0; z-index: 500;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201,154,160,0.25);
+    transition: box-shadow .3s ease;
+  }
+  .navbar.scrolled{ box-shadow: 0 4px 24px rgba(169,117,124,0.12); }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 18px 28px; max-width: var(--container); margin:0 auto;
+  }
+  .brand{
+    font-family: var(--font-display); font-size: 1.3rem; letter-spacing: 0.03em;
+    color: var(--ink); display:flex; align-items:center; gap:10px;
+  }
+  .brand .mark{
+    width: 30px; height: 30px; flex-shrink:0;
+  }
+  .nav-links{ display:flex; gap: 34px; list-style:none; margin:0; padding:0; }
+  .nav-links a{
+    font-size: 0.92rem; color: var(--ink-soft); position:relative; padding-bottom:4px;
+  }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background: var(--gold); transition: width .3s ease;
+  }
+  .nav-links a:hover{ color: var(--ink); }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-cta{
+    display:inline-block; background: var(--ink); color: var(--white) !important;
+    padding: 10px 22px; border-radius: 999px; font-size: 0.88rem; transition: background .25s ease, transform .25s ease;
+  }
+  .nav-cta:hover{ background: var(--dusty-rose-d); transform: translateY(-1px); }
+  .nav-toggle{ display:none; background:none; border:none; cursor:pointer; padding:6px; }
+  .nav-toggle span{ display:block; width:24px; height:2px; background: var(--ink); margin:5px 0; }
+
+  @media (max-width: 880px){
+    .nav-links{
+      position: fixed; top:68px; right:0; left:0; background: var(--white);
+      flex-direction:column; gap:0; padding: 8px 28px 20px;
+      transform: translateY(-140%); transition: transform .35s ease;
+      border-bottom: 1px solid rgba(201,154,160,0.25);
+    }
+    .nav-links.open{ transform: translateY(0); }
+    .nav-links li{ padding: 12px 0; border-bottom: 1px solid rgba(201,154,160,0.12); }
+    .nav-cta{ display:none; }
+    .nav-toggle{ display:block; }
+  }
+
+  /* ===================== HERO ===================== */
+  .hero{
+    padding: 168px 0 100px;
+    position:relative;
+    overflow:hidden;
+    background: linear-gradient(180deg, var(--white) 0%, var(--blush) 100%);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items:center;
+  }
+  .hero h1{
+    font-size: clamp(2.3rem, 4.4vw, 3.6rem); line-height: 1.12; color: var(--ink);
+    max-width: 11ch;
+  }
+  .hero .lede{
+    margin-top: 22px; font-size: 1.15rem; color: var(--ink-soft); max-width: 46ch;
+  }
+  .hero .support{
+    margin-top: 14px; font-size: 1rem; color: var(--ink-soft); max-width: 48ch;
+  }
+  .hero-ctas{ margin-top: 38px; display:flex; gap: 16px; flex-wrap:wrap; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding: 15px 30px; border-radius: 999px; font-size: 0.95rem; font-weight:600;
+    cursor:pointer; border:none; transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .btn-primary{ background: var(--ink); color: var(--white); box-shadow: var(--shadow-soft); }
+  .btn-primary:hover{ background: var(--dusty-rose-d); transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+  .btn-outline{ background: transparent; color: var(--ink); border: 1px solid var(--dusty-rose); }
+  .btn-outline:hover{ background: var(--white); border-color: var(--gold); transform: translateY(-2px); }
+
+  /* motivo "ecógrafo": arcos concêntricos, ligação visual ao Diagnóstico Pré-Natal / Ecografia */
+  .echo-wrap{
+    position:relative; aspect-ratio: 1/1; max-width: 460px; margin: 0 auto;
+  }
+  .echo-wrap svg{ width:100%; height:100%; }
+  .echo-arc{
+    fill:none; stroke: var(--dusty-rose); stroke-width: 1;
+    opacity: 0.55;
+    transform-origin: 250px 250px;
+    animation: echo-pulse 7s ease-in-out infinite;
+  }
+  .echo-arc.gold{ stroke: var(--gold-soft); }
+  .echo-arc:nth-child(2){ animation-delay: -1.4s; }
+  .echo-arc:nth-child(3){ animation-delay: -2.8s; }
+  .echo-arc:nth-child(4){ animation-delay: -4.2s; }
+  .echo-arc:nth-child(5){ animation-delay: -5.6s; }
+  @keyframes echo-pulse{
+    0%,100%{ opacity: 0.25; }
+    50%{ opacity: 0.7; }
+  }
+  .echo-core{ fill: var(--white); stroke: var(--gold); stroke-width: 1.2; }
+  .echo-core-dot{ fill: var(--dusty-rose-d); }
+
+  /* ===================== SECÇÃO EM DESTAQUE: DRA ADOSINDA ===================== */
+  .doctor-section{ background: var(--white); }
+  .doctor-card{
+    display:grid; grid-template-columns: 0.85fr 1.15fr; gap: 56px; align-items:center;
+    background: var(--blush);
+    border-radius: var(--radius-lg);
+    padding: 56px;
+    box-shadow: var(--shadow-soft);
+  }
+  .doctor-photo{
+    aspect-ratio: 4/5; border-radius: var(--radius-md); overflow:hidden;
+    background: linear-gradient(160deg, var(--stone), var(--dusty-rose) 140%);
+    display:flex; align-items:center; justify-content:center;
+    color: var(--white); font-family: var(--font-serif); font-style: italic; font-size: 0.95rem;
+    position:relative;
+    border: 1px solid rgba(255,255,255,0.4);
+  }
+  .doctor-photo::after{
+    content:"substituir por dra-adosinda.jpg";
+    position:absolute; bottom:16px; left:16px; right:16px;
+    font-size: 0.72rem; color: rgba(255,255,255,0.85); font-style: normal; font-family: var(--font-body);
+  }
+  .doctor-photo.has-photo::after{ content: none; }
+  .doctor-text h2{ font-size: 1.9rem; color: var(--ink); margin-bottom: 6px; }
+  .doctor-text .role{ color: var(--dusty-rose-d); font-size: 1rem; margin-bottom: 20px; display:block; }
+  .doctor-text p.bio{ color: var(--ink-soft); font-size: 1.02rem; max-width: 56ch; }
+
+  .tag-grid{
+    margin-top: 28px; display:flex; flex-wrap:wrap; gap: 10px;
+  }
+  .tag{
+    background: var(--white); border: 1px solid rgba(201,154,160,0.4);
+    padding: 9px 18px; border-radius: 999px; font-size: 0.86rem; color: var(--ink);
+    transition: border-color .25s ease, transform .25s ease;
+  }
+  .tag:hover{ border-color: var(--gold); transform: translateY(-2px); }
+
+  .doctor-card-alt{ grid-template-columns: 1.15fr 0.85fr; }
+
+  @media (max-width: 880px){
+    .doctor-card{ grid-template-columns: 1fr; padding: 32px; }
+  }
+
+  /* ===================== GRELHA DE ESPECIALIDADES ===================== */
+  .specialties-section{ background: var(--stone); }
+  .section-head{ max-width: 640px; margin-bottom: 52px; }
+  .section-head h2{ font-size: 2rem; color: var(--ink); }
+  .section-head p{ margin-top: 14px; color: var(--ink-soft); font-size: 1.02rem; }
+
+  .card-grid{
+    display:grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
+  }
+  @media (max-width: 980px){ .card-grid{ grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px){ .card-grid{ grid-template-columns: 1fr; } }
+
+  .service-card{
+    background: var(--white); border-radius: var(--radius-md); padding: 30px 26px;
+    box-shadow: 0 4px 18px rgba(169,117,124,0.08);
+    transition: transform .3s ease, box-shadow .3s ease;
+    border-top: 3px solid transparent;
+  }
+  .service-card:hover{
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-soft);
+    border-top-color: var(--gold);
+  }
+  .service-card .icon{
+    width: 40px; height: 40px; margin-bottom: 18px; color: var(--dusty-rose-d);
+  }
+  .service-card h3{ font-size: 1.08rem; color: var(--ink); margin-bottom: 8px; }
+  .service-card p{ font-size: 0.92rem; color: var(--ink-soft); }
+
+  /* ===================== QUANDO MARCAR CONSULTA ===================== */
+  .when-section{ background: var(--white); }
+  .when-list{
+    display:grid; grid-template-columns: repeat(2, 1fr); gap: 18px 40px;
+    margin-top: 44px;
+  }
+  @media (max-width: 700px){ .when-list{ grid-template-columns: 1fr; } }
+  .when-item{
+    display:flex; align-items:flex-start; gap: 16px;
+    padding: 18px 0; border-bottom: 1px solid rgba(201,154,160,0.25);
+  }
+  .when-item .dot{
+    width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
+    margin-top: 9px; flex-shrink:0;
+  }
+  .when-item p{ color: var(--ink); font-size: 1rem; }
+
+  /* ===================== CONTACTOS ===================== */
+  .contact-section{
+    background: linear-gradient(180deg, var(--blush) 0%, var(--white) 100%);
+  }
+  .contact-grid{
+    display:grid; grid-template-columns: 1fr 1fr; gap: 48px;
+    background: var(--white); border-radius: var(--radius-lg);
+    padding: 56px; box-shadow: var(--shadow-soft);
+  }
+  @media (max-width: 880px){ .contact-grid{ grid-template-columns: 1fr; padding: 34px; } }
+
+  .contact-list{ list-style:none; margin: 28px 0 0; padding:0; }
+  .contact-list li{
+    display:flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(201,154,160,0.2);
+    font-size: 0.98rem;
+  }
+  .contact-list li strong{ display:block; color: var(--ink); font-size: 0.82rem; letter-spacing:0.03em; text-transform: uppercase; color: var(--dusty-rose-d); margin-bottom: 3px; }
+  .contact-list li a:hover{ color: var(--gold); }
+
+  .hours-table{ width:100%; border-collapse: collapse; margin-top: 24px; }
+  .hours-table td{ padding: 10px 0; border-bottom: 1px solid rgba(201,154,160,0.2); font-size: 0.95rem; }
+  .hours-table td:first-child{ color: var(--ink-soft); }
+  .hours-table td:last-child{ text-align:right; font-weight:600; color: var(--ink); }
+
+  .contact-ctas{ margin-top: 32px; display:flex; flex-direction:column; gap: 14px; }
+
+  /* ===================== FOOTER ===================== */
+  footer{
+    background: var(--ink); color: rgba(255,255,255,0.75);
+    padding: 44px 0; text-align:center; font-size: 0.88rem;
+  }
+  footer .brand-line{ font-family: var(--font-display); color: var(--white); font-size: 1.1rem; margin-bottom: 10px; }
+  footer .fine-print{ margin-top: 6px; color: rgba(255,255,255,0.5); font-size: 0.8rem; }
+
+  /* ===================== REVEAL ON SCROLL ===================== */
+  .reveal{ opacity:0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.is-visible{ opacity:1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="#inicio">
+      Clínica Rosmaninho
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#dra-adosinda">Dra. Adosinda Rosmaninho</a></li>
+      <li><a href="#dr-urologista">Dr. Médico da Piça</a></li>
+      <li><a href="#consultas">Consultas</a></li>
+      <li><a href="#contactos">Contactos</a></li>
+      <li><a class="nav-cta" href="tel:253512684" style="display:none;">Marcar consulta</a></li>
+    </ul>
+    <a class="nav-cta" href="tel:253512684">Marcar consulta</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Guimarães · Cuidados médicos desde sempre com proximidade</span>
+      <h1>Clínica Médica Rosmaninho</h1>
+      <p class="lede">Cuidados médicos especializados no centro de Guimarães.</p>
+      <p class="support">Uma clínica multidisciplinar dedicada ao acompanhamento personalizado da mulher, da criança e da família.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="tel:253512684">Marcar consulta</a>
+        <a class="btn btn-outline" href="#consultas">Ver especialidades</a>
+      </div>
+    </div>
+    <div class="echo-wrap" aria-hidden="true">
+      <!-- motivo visual: arcos de ecografia, em referência à Ecografia Obstétrica / Diagnóstico Pré-Natal -->
+      <svg viewBox="0 0 500 500">
+        <path class="echo-arc" d="M 60 460 A 400 400 0 0 1 460 60"></path>
+        <path class="echo-arc gold" d="M 120 460 A 340 340 0 0 1 460 120"></path>
+        <path class="echo-arc" d="M 180 460 A 280 280 0 0 1 460 180"></path>
+        <path class="echo-arc gold" d="M 240 460 A 220 220 0 0 1 460 240"></path>
+        <path class="echo-arc" d="M 300 460 A 160 160 0 0 1 460 300"></path>
+        <circle class="echo-core" cx="250" cy="250" r="46"></circle>
+        <circle class="echo-core-dot" cx="250" cy="250" r="5"></circle>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DESTAQUE: DRA ADOSINDA ===================== -->
+<section class="doctor-section" id="dra-adosinda">
+  <div class="container">
+    <div class="doctor-card reveal">
+      <div class="doctor-photo has-photo">
+        <img src="dra-adosinda.jpg" alt="Dra. Adosinda Rosmaninho" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="doctor-text">
+        <span class="eyebrow">Médica em destaque</span>
+        <h2>Dra. Adosinda Rosmaninho</h2>
+        <span class="role">Ginecologia e Obstetrícia</span>
+        <p class="bio">A Dra. Adosinda Rosmaninho é especialista em Ginecologia e Obstetrícia, com diferenciação em Medicina Materno-Fetal, Diagnóstico Pré-Natal e Ecografia Obstétrica. A sua consulta centra-se no acompanhamento rigoroso e humanizado da saúde da mulher, gravidez e vigilância pré-natal.</p>
+        <div class="tag-grid">
+          <span class="tag">Ginecologia</span>
+          <span class="tag">Obstetrícia</span>
+          <span class="tag">Medicina Materno-Fetal</span>
+          <span class="tag">Diagnóstico Pré-Natal</span>
+          <span class="tag">Ecografia Obstétrica</span>
+          <span class="tag">Acompanhamento da gravidez</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="doctor-card doctor-card-alt reveal" id="dr-urologista" style="margin-top:32px;">
+      <div class="doctor-text">
+        <span class="eyebrow">Também em destaque</span>
+        <h2>Dr. Médico da Piça</h2>
+        <span class="role">Urologia</span>
+        <p class="bio">O Dr. Médico da Piça é o médico responsável pela consulta de Urologia da Clínica Médica Rosmaninho, assegurando a avaliação e o acompanhamento de queixas urológicas com rigor clínico e proximidade ao doente.</p>
+        <div class="tag-grid">
+          <span class="tag">Urologia</span>
+        </div>
+      </div>
+      <div class="doctor-photo has-photo">
+        <img src="dr-urologista.jpg" alt="Dr. Médico da Piça" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OUTRAS CONSULTAS E SERVIÇOS ===================== -->
+<section class="specialties-section" id="consultas">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Consultas e serviços</span>
+      <h2>Cuidados médicos para todas as fases da vida</h2>
+      <p>Para além da consulta especializada da Dra. Adosinda Rosmaninho, a clínica reúne um conjunto alargado de valências médicas e de diagnóstico.</p>
+    </div>
+    <div class="card-grid">
+
+      <div class="service-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M12 12v8M9 17h6"/></svg>
+        <h3>Urologia</h3>
+        <p>Avaliação e acompanhamento de queixas do foro urológico.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-4 5 5 0 0 1 9 4c-2 4.5-9 9-9 9z"/></svg>
+        <h3>Pediatria</h3>
+        <p>Acompanhamento médico da criança em todas as etapas do crescimento.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <h3>Clínica Geral</h3>
+        <p>Consulta médica geral para avaliação e orientação clínica.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3v4M16 3v4M4 9h16M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
+        <h3>Ginecologia</h3>
+        <p>Vigilância e tratamento da saúde ginecológica em todas as idades.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 6c-3 3-6 5.5-6 9a6 6 0 0 0 12 0c0-3.5-3-6-6-9z"/></svg>
+        <h3>Obstetrícia</h3>
+        <p>Acompanhamento clínico da gravidez do início ao parto.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+        <h3>Ecografias Obstétricas</h3>
+        <p>Ecografia para vigilância e diagnóstico ao longo da gravidez.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 2v6L4 20h16L15 8V2M9 2h6"/></svg>
+        <h3>Análises Clínicas</h3>
+        <p>Colheita e análise laboratorial de rotina e de acompanhamento.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <h3>Anatomia Patológica</h3>
+        <p>Diagnóstico anatomopatológico de apoio à decisão clínica.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QUANDO MARCAR CONSULTA ===================== -->
+<section class="when-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Orientação</span>
+      <h2>Quando marcar consulta</h2>
+    </div>
+    <div class="when-list">
+      <div class="when-item reveal"><span class="dot"></span><p>Vigilância ginecológica de rotina</p></div>
+      <div class="when-item reveal"><span class="dot"></span><p>Planeamento ou acompanhamento da gravidez</p></div>
+      <div class="when-item reveal"><span class="dot"></span><p>Ecografias obstétricas</p></div>
+      <div class="when-item reveal"><span class="dot"></span><p>Diagnóstico pré-natal</p></div>
+      <div class="when-item reveal"><span class="dot"></span><p>Queixas urinárias ou urológicas</p></div>
+      <div class="when-item reveal"><span class="dot"></span><p>Consulta pediátrica</p></div>
+      <div class="when-item reveal"><span class="dot"></span><p>Avaliação médica geral</p></div>
+      <div class="when-item reveal"><span class="dot"></span><p>Realização de análises clínicas</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACTOS ===================== -->
+<section class="contact-section" id="contactos">
+  <div class="container">
+    <div class="contact-grid reveal">
+      <div>
+        <span class="eyebrow">Contactos</span>
+        <h2>Estamos disponíveis para o receber</h2>
+        <ul class="contact-list">
+          <li>
+            <div>
+              <strong>Morada</strong>
+              Av. Conde de Margaride, nº 354, 4810-537 Guimarães
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Telefone</strong>
+              <a href="tel:253512684">253 512 684</a>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Telemóvel</strong>
+              <a href="tel:967534169">967 534 169</a>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:rosmaninho@outlook.pt">rosmaninho@outlook.pt</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Horário</span>
+        <h2 style="font-size:1.5rem;">Horário de funcionamento</h2>
+        <table class="hours-table">
+          <tr><td>Segunda a sexta</td><td>08h00 – 20h00</td></tr>
+          <tr><td>Sábado</td><td>08h00 – 11h00</td></tr>
+          <tr><td>Domingo</td><td>Encerrado</td></tr>
+        </table>
+        <div class="contact-ctas">
+          <a class="btn btn-primary" href="tel:253512684">Ligar para a clínica</a>
+          <a class="btn btn-outline" href="tel:967534169">Contactar por telemóvel</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="brand-line">Clínica Médica Rosmaninho — Guimarães</div>
+    <p>Informação meramente institucional. Para marcações, contacte diretamente a clínica.</p>
+    <p class="fine-print">© <span id="year"></span> Clínica Médica Rosmaninho</p>
+  </div>
+</footer>
+
+<script>
+  // Ano dinâmico no footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Navbar: sombra ao fazer scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 12);
+  });
+
+  // Menu mobile
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Animações discretas ao entrar no viewport
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
